@@ -1,199 +1,463 @@
-# Sketch2Park — AI Theme Park Concept Renderer
 
-> A full-stack Generative AI web application designed for theme park attraction concept rendering, spatial sketch guidance, and multi-role stakeholder review workflows. Built for academic viva and live demonstration.
+<h1 align="center">🎢 Sketch2Park — GenAI</h1>
+
+<h3 align="center">
+AI-Powered Theme Park Concept Design & Rendering Platform
+</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react"/>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"/>
+  <img src="https://img.shields.io/badge/OpenCV-27338e?style=for-the-badge&logo=opencv"/>
+  <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black"/>
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite"/>
+</p>
 
 ---
 
-## Overview
+## 📌 Project Overview
 
-Theme park designers sketch roller coasters, Ferris wheels, water rides, and themed attractions. **Sketch2Park** allows a designer to upload a hand-drawn sketch (including smartphone photos of paper drawings), customize prompt styling (theme, materials, lighting, weather, surroundings), and generate photorealistic concept renders.
+Sketch2Park is a full-stack Generative AI platform designed to transform hand-drawn theme park attraction sketches into realistic concept renders.
 
-The core technical capability is **sketch-guided diffusion generation**. Using OpenCV Canny edge extraction and Hugging Face ControlNet conditioning (`lllyasviel/sd-controlnet-canny` + `runwayml/stable-diffusion-v1-5`), the spatial lines of the designer's sketch (such as loop placement, lift hill angles, and station layout) guide the image synthesis pipeline.
+The application combines computer vision, diffusion models, image preprocessing and stakeholder collaboration to streamline the attraction design and approval process.
 
-Reviewers and investors can inspect submitted renders, compare them against the original sketch using an interactive split-slider or side-by-side view, provide actionable comments, and officially approve a concept or request changes.
+Designers can upload sketches of roller coasters, Ferris wheels, water rides and themed attractions, customize generation parameters and submit generated concepts for review.
+
+The platform uses ControlNet and Stable Diffusion to preserve spatial information from the original sketch during image generation.
 
 ---
 
-## Tech Stack
+## 🎯 Project Objectives
+
+- Automate theme park concept visualization.
+- Transform hand-drawn sketches into realistic renders.
+- Preserve spatial structure using AI conditioning.
+- Reduce manual concept design effort.
+- Enable collaborative design review.
+- Maintain design revisions and approval history.
+- Evaluate sketch-guided AI generation.
+
+---
+
+## 🚀 Key Features
+
+| Feature | Description |
+|---|---|
+| Sketch Upload | Upload hand-drawn sketches and smartphone photographs |
+| Image Preprocessing | Image resizing, orientation correction and validation |
+| Canny Edge Detection | Extract structural information from sketches |
+| AI Concept Generation | Generate concept renders using diffusion models |
+| Prompt Builder | Customize themes, materials, lighting and surroundings |
+| Image Comparison | Interactive original sketch and generated render comparison |
+| Multiple Variations | Generate alternative attraction concepts |
+| Project Dashboard | Organize projects and generated concepts |
+| Revision Management | Maintain design versions and revision history |
+| Review Workflow | Submit concepts for stakeholder review |
+| Role-Based Access | Designer, Reviewer and Administrator roles |
+| Concept Sheets | Printable design presentation documents |
+| AI Evaluation | Compare text-only and sketch-guided generation |
+
+---
+
+## 🛠️ Technology Stack
 
 | Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 18, TypeScript, Vite, Lucide Icons, Tailwind CSS |
-| **Backend API** | Python 3.10+, FastAPI, Uvicorn, Pydantic v2 |
-| **Database** | SQLite, SQLAlchemy 2.0 ORM |
-| **AI Inference** | Hugging Face Diffusers (`diffusers`), PyTorch, ControlNet Canny, Stable Diffusion 1.5 |
-| **Image Preprocessing** | OpenCV (`cv2`), Pillow (`PIL`), NumPy |
-| **Authentication** | JWT (JSON Web Tokens), Salted SHA-256 / Bcrypt password hashing |
-| **Testing** | Pytest, TypeScript compiler (`tsc`) |
+|---|---|
+| Frontend | React 18, TypeScript, Vite |
+| User Interface | Tailwind CSS, Lucide Icons |
+| Backend | Python, FastAPI, Uvicorn |
+| Database | SQLite |
+| ORM | SQLAlchemy 2.0 |
+| Data Validation | Pydantic v2 |
+| Artificial Intelligence | Stable Diffusion, ControlNet |
+| Deep Learning | PyTorch |
+| AI Framework | Hugging Face Diffusers |
+| Computer Vision | OpenCV |
+| Image Processing | Pillow, NumPy |
+| Authentication | JWT, Password Hashing |
+| Testing | Pytest, TypeScript Compiler |
+| Version Control | Git, GitHub |
 
 ---
 
-## Repository Structure
+## 🏗️ System Architecture
 
+```mermaid
+flowchart TD
+    A[Designer or Reviewer] --> B[React Frontend]
+    B --> C[FastAPI REST Backend]
+    C --> D[Authentication and Authorization]
+    C --> E[Project Management]
+    C --> F[Sketch Processing]
+    F --> G[OpenCV Canny Edge Detection]
+    G --> H[ControlNet Conditioning]
+    H --> I[Stable Diffusion Pipeline]
+    I --> J[Generated Concept Render]
+    J --> K[Image Storage]
+    E --> L[(SQLite Database)]
+    D --> L
+    K --> M[Review and Approval]
+    M --> L
+    M --> N[Concept Sheet]
+    N --> B
 ```
-GENAI PROJECT/
+
+---
+
+## 🤖 AI Models and Frameworks
+
+### Stable Diffusion 1.5
+
+Model identifier:
+
+`runwayml/stable-diffusion-v1-5`
+
+Stable Diffusion generates realistic concept images using text prompts and diffusion-based image synthesis.
+
+### ControlNet Canny
+
+Model identifier:
+
+`lllyasviel/sd-controlnet-canny`
+
+ControlNet uses structural conditioning extracted from the input sketch to guide the generated image.
+
+### OpenCV
+
+OpenCV performs image preprocessing and Canny edge detection to extract important spatial boundaries.
+
+### PyTorch and Hugging Face Diffusers
+
+These frameworks support model loading, inference and diffusion pipeline execution.
+
+---
+
+## 🔄 AI Generation Workflow
+
+```mermaid
+flowchart LR
+    A[Upload Sketch] --> B[Validate Image]
+    B --> C[Preprocess Image]
+    C --> D[Canny Edge Map]
+    D --> E[ControlNet]
+    P[User Prompt] --> F[Stable Diffusion]
+    E --> F
+    F --> G[Concept Render]
+    G --> H[Review]
+    H --> I[Approval or Revision]
+```
+
+### Processing Steps
+
+1. Upload a hand-drawn attraction sketch.
+2. Validate the uploaded image.
+3. Correct image orientation and dimensions.
+4. Extract structural edges using OpenCV.
+5. Configure generation prompts and styling.
+6. Apply ControlNet conditioning.
+7. Generate concept renders using Stable Diffusion.
+8. Compare the generated image with the original sketch.
+9. Submit the concept for stakeholder review.
+10. Approve the concept or request revisions.
+
+---
+
+## 👥 User Roles
+
+| Role | Responsibilities |
+|---|---|
+| Designer | Create projects, upload sketches, generate renders and submit revisions |
+| Reviewer | Inspect concepts, provide feedback and approve or request changes |
+| Administrator | Manage application resources and project access |
+
+---
+
+## 📁 Repository Structure
+
+```text
+Sketch2Park-GenAI/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                  # FastAPI application entry & router registration
-│   │   ├── config.py                # Pydantic Settings & environment variables
-│   │   ├── database.py              # SQLite engine & SQLAlchemy sessionmaker
-│   │   ├── models.py                # Database models (User, Project, Sketch, Render, etc.)
-│   │   ├── schemas.py               # Pydantic request & response schemas
-│   │   ├── auth.py                  # Password hashing & JWT token handling
-│   │   ├── seed_data.py             # Pre-seeded Sunset Coaster acceptance demo data
 │   │   ├── routers/
-│   │   │   ├── auth_routes.py       # Login, register, demo login, reviewers list
-│   │   │   ├── project_routes.py    # CRUD projects & reviewer assignment
-│   │   │   ├── sketch_routes.py     # Sketch upload & Canny threshold tuning
-│   │   │   ├── generation_routes.py # Background inference dispatcher & status
-│   │   │   ├── review_routes.py     # Approval decisions & printable concept sheets
-│   │   │   ├── evaluation_routes.py # Ablation experiments (text-alone vs guided)
-│   │   │   └── file_routes.py       # Secure image streaming with permissions
-│   │   └── services/
-│   │       ├── sketch_service.py    # EXIF correction, resizing, Canny edge detection
-│   │       ├── generator.py         # Diffusers pipeline manager & concept renderer
-│   │       └── storage.py           # Access permission enforcement
+│   │   ├── services/
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   └── auth.py
 │   ├── tests/
-│   │   ├── test_suite.py            # Comprehensive unit & integration tests
-│   │   └── conftest.py              # Test database configuration
-│   ├── uploads/                     # Local storage (sketches, conditioning, renders)
-│   ├── .env.example                 # Example environment variables
-│   └── requirements.txt             # Backend dependencies
+│   ├── uploads/
+│   ├── .env.example
+│   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── api/index.ts             # REST client with auth token interceptor
-│   │   ├── types/index.ts           # TypeScript interfaces matching backend models
-│   │   ├── store/AuthContext.tsx    # Session & multi-role auth context
+│   │   ├── api/
 │   │   ├── components/
-│   │   │   ├── ImageComparisonSlider.tsx # Interactive before/after split slider
-│   │   │   ├── PromptBuilder.tsx         # Thematic preset builder & prompt editor
-│   │   │   ├── ConceptSheet.tsx          # Printable stakeholder concept sheet
-│   │   │   └── SketchUploader.tsx        # Upload & interactive Canny sensitivity
 │   │   ├── pages/
-│   │   │   ├── LoginPage.tsx             # 1-Click demo authentication screen
-│   │   │   ├── DashboardPage.tsx         # Project portfolio & creation
-│   │   │   ├── ProjectWorkspacePage.tsx  # Sketch library & version lineage tree
-│   │   │   ├── GenerationStudioPage.tsx  # Parameter sliders, prompt builder, gallery
-│   │   │   ├── ReviewerWorkspacePage.tsx # Review queue, feedback, approval decisions
-│   │   │   └── EvaluationPage.tsx        # Technical ablation study & 1-5 rating form
-│   │   ├── App.tsx                  # Root navigation & view coordinator
-│   │   └── main.tsx                 # React DOM mount point
-│   ├── package.json                 # Frontend dependencies
-│   ├── tsconfig.json                # TypeScript compiler config
-│   └── vite.config.ts               # Vite dev server & proxy config
+│   │   ├── store/
+│   │   └── types/
+│   ├── package.json
+│   └── vite.config.ts
+├── docs/
 ├── documentation/
-│   ├── ARCHITECTURE.md              # System Architecture & Flow Diagram
-│   ├── ER_DIAGRAM.md                # Mermaid Entity-Relationship Diagram
-│   └── VIVA_DEMO_GUIDE.md           # Step-by-step Viva demonstration script
-└── README.md                        # Project documentation & setup instructions
+├── .gitignore
+├── main.py
+├── start.bat
+├── start.ps1
+└── README.md
 ```
 
 ---
 
-## Quick Start Setup
+## 💻 Installation and Setup
 
 ### Prerequisites
-- **Python**: 3.10 or higher
-- **Node.js**: v18 or higher (v20+ recommended)
-- **Git**
 
-### 1. Clone & Environment Setup
+- Python 3.10 or higher
+- Node.js 20 or higher, compatible with project dependencies
+- Git
+- Compatible GPU recommended for diffusion inference
 
-```powershell
-# In PowerShell (Windows) or Terminal (macOS/Linux)
-cd "f:\GENAI PROJECT"
+### 1. Clone Repository
 
-# (Optional) Create virtual environment
-python -m venv venv
-# Windows:
-.\venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source venv/bin/activate
+```bash
+git clone https://github.com/gowthamdoppalapudi-creator/Sketch2Park-GenAI.git
+cd Sketch2Park-GenAI
 ```
 
-### 2. Backend Setup
+### 2. Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Windows PowerShell:
 
 ```powershell
-# Install backend dependencies
-python -m pip install -r backend/requirements.txt
+.\venv\Scripts\Activate.ps1
+```
 
-# Start FastAPI backend server
+Linux or macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Backend Dependencies
+
+```bash
+python -m pip install -r backend/requirements.txt
+```
+
+Review `backend/.env.example` and configure the required environment variables locally.
+
+Never commit private API keys or production credentials.
+
+### 4. Start Backend Server
+
+```bash
 python -m uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
-- API will be live at: `http://localhost:8000`
-- API documentation at: `http://localhost:8000/docs`
 
-### 3. Frontend Setup
+Backend API:
 
-In a new terminal window:
-```powershell
-cd "f:\GENAI PROJECT\frontend"
+http://localhost:8000
 
-# Install frontend dependencies
+Interactive API documentation:
+
+http://localhost:8000/docs
+
+### 5. Start Frontend
+
+Open a new terminal from the repository root.
+
+```bash
+cd frontend
 npm install
-
-# Start Vite React development server
 npm run dev
 ```
-- Open your browser to: `http://localhost:5173`
+
+Frontend application:
+
+http://localhost:5173
 
 ---
 
-## Pre-Configured Demo Credentials
+## ⚙️ Application Execution Modes
 
-The application initializes with demo accounts matching the university acceptance scenario:
+### AI Generation Mode
 
-| Role | Username | Password | Role Description |
-| :--- | :--- | :--- | :--- |
-| **Designer** | `designer_alex` | `designer123` | Create projects, upload sketches, generate concepts, author revisions |
-| **Reviewer** | `reviewer_morgan` | `reviewer123` | Inspect submissions, leave feedback, approve or request changes |
-| **Admin** | `admin_sarah` | `admin123` | System management and full project access |
+Uses the Stable Diffusion and ControlNet pipeline on compatible hardware.
 
-*Shortcut: Click the **"Designer"** or **"Reviewer"** buttons on the sign-in screen for instant 1-click login.*
+This mode performs neural diffusion inference to generate sketch-guided concept images.
+
+### Demonstration Mode
+
+Provides a lightweight fallback for systems without sufficient GPU resources.
+
+The fallback uses sketch contours for concept synthesis and includes pre-configured sample projects.
+
+Fallback outputs are distinct from full neural diffusion generation.
+
+Demo accounts should only be enabled in isolated local demonstration environments.
 
 ---
 
-## Running Verification Tests
+## 🧪 Testing and Verification
 
-### Backend Unit & Integration Tests (Pytest)
+### Backend Testing
+
+Windows PowerShell:
+
 ```powershell
 $env:PYTHONPATH="backend"
 python -m pytest backend/tests/test_suite.py -v
 ```
 
-Verifies:
-1. `test_role_permissions_and_project_access`: Designer vs Reviewer project ownership and 403 access control.
-2. `test_upload_validation_and_preprocessing`: Validates JPG/PNG files, rejects corrupted bytes/invalid formats, validates dimension bounds, and tests Canny edge extraction.
-3. `test_generation_status_transitions_and_variations`: Tests background worker job states (`queued` -> `running` -> `completed`), parameter recording, seed increments, and variation counts (1-3).
-4. `test_revision_and_approval_history_isolation`: Validates that requesting changes on an older version and approving a newer revision strictly isolates review records (approving older never auto-approves newer).
-5. `test_evaluation_summary_metrics`: Computes aggregate ablation scores and ensures counts accompany averages.
-
 ### Frontend Production Build
-```powershell
+
+```bash
 cd frontend
 npm run build
 ```
-Compiles with TypeScript (`tsc`) with **0 errors**.
+
+### Testing Coverage
+
+- Authentication and role permissions
+- Project access control
+- Image upload validation
+- Image preprocessing
+- Generation status transitions
+- Multiple render variations
+- Revision history isolation
+- Review and approval workflows
+- Evaluation summary metrics
 
 ---
 
-## Environmental Execution Modes
+## 📊 AI Evaluation
 
-1. **AI Generation Mode (Diffusers Pipeline)**:
-   - When a compatible GPU (CUDA or Apple Silicon MPS) is available, loads `lllyasviel/sd-controlnet-canny` and `runwayml/stable-diffusion-v1-5` for full real-time neural diffusion inference.
-2. **Sample Demo Mode & Student Laptop Fallback**:
-   - For demonstrations on standard student laptops without a high-VRAM GPU, the system includes a high-fidelity spatial concept synthesizer that uses the exact Canny edge contours as architectural boundaries.
-   - The pre-seeded **"Sunset Coaster"** project provides real high-resolution concept renders, complete review threads, revision history, and printable concept sheets ready for instant presentation.
+The application supports comparative experiments between:
+
+- Text-only image generation
+- Sketch-guided image generation
+
+Evaluation focuses on:
+
+- Structural consistency
+- Visual quality
+- Prompt alignment
+- Concept relevance
+- Stakeholder feedback
+
+The evaluation module supports comparative ratings and aggregate results.
 
 ---
 
-## University Viva Walkthrough
+## 📚 Project Documentation
 
-See [`documentation/VIVA_DEMO_GUIDE.md`](documentation/VIVA_DEMO_GUIDE.md) for the complete script covering:
-- Uploading a coaster sketch with a large central loop and foreground station.
-- Prompt building with sunset lighting and rustic wooden materials.
-- Generating 2 variations and submitting to review.
-- Reviewer requesting brighter station lighting.
-- Creating a revision with linked `source_render_id`.
-- Reviewer approval and printable concept sheet download.
-- Ablation study comparing text-alone vs sketch-guided outputs.
+- [System Architecture](documentation/ARCHITECTURE.md)
+- [Entity Relationship Diagram](documentation/ER_DIAGRAM.md)
+- [Demonstration Guide](documentation/VIVA_DEMO_GUIDE.md)
+
+---
+
+## 🔐 Security Considerations
+
+- Role-based access control
+- JWT-based authentication
+- Image upload validation
+- Project-level access permissions
+- Protected image streaming
+- Environment-based configuration
+
+Before production deployment, replace default credentials, disable demo authentication, review password hashing and rotate any previously exposed secrets.
+
+---
+
+## ⚠️ Limitations
+
+- Full diffusion inference requires suitable computing resources.
+- Generation time depends on hardware and model configuration.
+- Generated images may not perfectly preserve sketch geometry.
+- Concept renders are not engineering-certified attraction designs.
+- SQLite is intended primarily for local development and demonstration.
+- AI-generated concepts require professional review before real-world implementation.
+
+---
+
+## 🌐 Future Development Roadmap
+
+### Artificial Intelligence
+
+- [ ] Advanced diffusion models
+- [ ] Image-to-3D model generation
+- [ ] Interactive Three.js visualization
+- [ ] GLB, OBJ and STL export
+- [ ] Improved generation quality evaluation
+
+### Big Data and Data Engineering
+
+- [ ] Apache Spark for large-scale generation analytics
+- [ ] PySpark-based image metadata processing
+- [ ] Automated ETL pipelines
+- [ ] Apache Kafka for generation event streaming
+- [ ] Distributed image processing
+- [ ] Large-scale project analytics dashboards
+
+### Cloud and DevOps
+
+- [ ] PostgreSQL database migration
+- [ ] Docker containerization
+- [ ] Cloud GPU inference
+- [ ] Cloud object storage
+- [ ] CI/CD using GitHub Actions
+- [ ] Production deployment
+
+These roadmap items represent planned enhancements rather than verified existing features.
+
+---
+
+## 🎓 Academic Project
+
+**Institution:** SRM University-AP
+
+**Domain:** Generative AI, Computer Vision and Full-Stack Development
+
+This project was developed to demonstrate the practical integration of AI-assisted design, software engineering and collaborative digital workflows.
+
+---
+
+## 👨‍💻 Developer
+
+**D. Venkata Gowtham**
+
+Computer Science Student | Big Data Specialization
+
+Areas of Interest:
+
+- Big Data Analytics
+- Data Engineering
+- Artificial Intelligence
+- Machine Learning
+- Generative AI
+- Full-Stack Development
+
+<p>
+  <a href="https://github.com/gowthamdoppalapudi-creator">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github"/>
+  </a>
+  <a href="https://www.linkedin.com/in/d-venkata-gowtham-84a3a1335/">
+    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin"/>
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <b>Sketch2Park — Transforming Imagination into Visual Reality</b>
+</p>
